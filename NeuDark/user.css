@@ -277,9 +277,13 @@ body {
 }
 /* Chip rows scroll sideways (overflow-x: auto), which also clips vertically.
    Give the row room below the chips so their shadows are not cut flat. */
-[class*="chip-group__component"]:not([class*="--empty"]) {
+[class*="chip-group__component"]:not([class*="--empty"]),
+.search-searchCategory-categoryGrid {
   padding-block: 6px 14px !important;
 }
+/* Wrapper of the filter row on Home and Liked Songs; it clips to the
+   chip height, so let it grow with the padding above. */
+.search-searchCategory-contentArea { height: auto !important; }
 [data-encore-id="chip"] > [class*="chip__inner"] {
   background: linear-gradient(180deg, var(--neu-surface-top), var(--neu-surface-btm)) !important;
   box-shadow: var(--neu-raised-xs) !important;
