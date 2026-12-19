@@ -433,12 +433,14 @@ body {
   height: 6px !important;
 }
 .x-progressBar-progressBarBg > div { border-radius: var(--neu-r-pill) !important; }
-.x-progressBar-fillColor,
-.x-progressBar-progressFillColor {
+.x-progressBar-fillColor {
   background: var(--neu-grad-h) !important;
   box-shadow: var(--neu-glow-sm);
   border-radius: var(--neu-r-pill) !important;
 }
+/* Spotify's hover preview: a second bar from the start to the pointer.
+   Hidden so only the real value shows the gradient. */
+.x-progressBar-progressFillColor { display: none !important; }
 .progress-bar__slider {
   background: radial-gradient(circle at 40% 30%, #f1f1f3, #b9bbc0 70%, #9a9ca2) !important;
   box-shadow: 0 0 0 2px #d9dadd inset, 0 3px 8px rgba(0, 0, 0, .6) !important;
