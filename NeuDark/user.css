@@ -1,0 +1,509 @@
+/* ==========================================================================
+   NeuDark — dark neumorphic (soft UI) theme for Spicetify
+   One charcoal material everywhere, separated only by soft shadows, with a
+   magenta → violet → blue gradient reserved for play, progress and "active".
+   Colours come from color.ini (--spice-*); depth recipes live below.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap");
+
+/* ---------- 1. Tokens ---------------------------------------------------- */
+:root {
+  /* Surfaces are derived from the scheme's main colour so every scheme in
+     color.ini keeps the same one-material look. */
+  --neu-bg:          var(--spice-main);
+  --neu-surface-top: color-mix(in srgb, var(--spice-main), #fff 2.5%);
+  --neu-surface-btm: color-mix(in srgb, var(--spice-main), #000 8%);
+  --neu-well:        color-mix(in srgb, var(--spice-main), #000 15%);
+
+  --neu-shadow-dark: rgba(0, 0, 0, 0.50);
+  --neu-shadow-deep: rgba(0, 0, 0, 0.35);
+  --neu-hilite:      rgba(255, 255, 255, 0.045);
+  --neu-hilite-edge: rgba(255, 255, 255, 0.06);
+
+  --neu-pink:   #dc5cff;
+  --neu-violet: #8b52ff;
+  --neu-blue:   #2a6bff;
+  --neu-grad:      linear-gradient(180deg, var(--neu-pink) 0%, var(--neu-violet) 50%, var(--neu-blue) 100%);
+  --neu-grad-diag: linear-gradient(225deg, var(--neu-pink) 0%, var(--neu-violet) 45%, var(--neu-blue) 100%);
+  --neu-grad-h:    linear-gradient(90deg, var(--neu-blue) 0%, var(--neu-violet) 55%, var(--neu-pink) 100%);
+  --neu-glow:      0 8px 22px rgba(120, 80, 255, 0.45);
+  --neu-glow-sm:   0 2px 10px rgba(120, 80, 255, 0.55);
+
+  --neu-text:       var(--spice-text);
+  --neu-text-muted: var(--spice-subtext);
+  --neu-accent-text: #b48cff;   /* readable violet for small accent text/icons */
+
+  --neu-r-panel: 26px;
+  --neu-r-card:  22px;
+  --neu-r-btn:   16px;
+  --neu-r-row:   14px;
+  --neu-r-pill:  999px;
+
+  --neu-raised:
+      0 16px 28px -8px var(--neu-shadow-dark),
+      0 5px 10px var(--neu-shadow-deep),
+      inset 0 1px 0 var(--neu-hilite-edge);
+  --neu-raised-sm:
+      0 8px 16px -4px var(--neu-shadow-dark),
+      0 3px 6px var(--neu-shadow-deep),
+      inset 0 1px 0 var(--neu-hilite-edge);
+  /* compact version for cards in carousels, whose slots clip overflow */
+  --neu-raised-xs:
+      0 6px 10px -4px var(--neu-shadow-dark),
+      0 2px 4px var(--neu-shadow-deep),
+      inset 0 1px 0 var(--neu-hilite-edge);
+  --neu-inset:
+      inset 4px 6px 12px rgba(0, 0, 0, 0.45),
+      inset -3px -3px 8px var(--neu-hilite);
+  --neu-pressed:
+      inset 3px 5px 9px rgba(0, 0, 0, 0.5),
+      inset -2px -2px 6px var(--neu-hilite);
+
+  --neu-font: "Montserrat", "Poppins", "Segoe UI", system-ui, sans-serif;
+}
+
+/* ---------- 2. Spotify's own design tokens → one material ---------------- */
+.encore-dark-theme,
+.encore-dark-theme .encore-base-set {
+  --background-base:              var(--spice-main) !important;
+  --background-highlight:         var(--spice-highlight) !important;
+  --background-press:             var(--neu-well) !important;
+  --background-elevated-base:     var(--spice-main-elevated) !important;
+  --background-elevated-highlight: var(--spice-highlight-elevated) !important;
+  --background-elevated-press:    var(--neu-well) !important;
+  --background-tinted-base:       rgba(255, 255, 255, 0.06) !important;
+  --background-tinted-highlight:  rgba(255, 255, 255, 0.09) !important;
+  --background-tinted-press:      rgba(255, 255, 255, 0.12) !important;
+  --text-base:                    var(--spice-text) !important;
+  --text-subdued:                 var(--spice-subtext) !important;
+  --text-bright-accent:           var(--neu-accent-text) !important;
+  --text-positive:                var(--neu-accent-text) !important;
+  --text-announcement:            var(--neu-accent-text) !important;
+  --essential-base:               var(--spice-text) !important;
+  --essential-subdued:            var(--spice-misc) !important;
+  --essential-bright-accent:      var(--neu-violet) !important;
+  --essential-positive:           var(--neu-violet) !important;
+  --essential-announcement:       var(--neu-violet) !important;
+  --decorative-subdued:           var(--spice-highlight) !important;
+}
+/* The "green" set: Spotify uses it for primary buttons and badges. */
+.encore-dark-theme .encore-bright-accent-set {
+  --background-base:              var(--neu-violet) !important;
+  --background-highlight:         #9b66ff !important;
+  --background-press:             #7444e0 !important;
+  --background-elevated-base:     #9b66ff !important;
+  --background-elevated-highlight: #9b66ff !important;
+  --background-elevated-press:    #7444e0 !important;
+  --background-tinted-base:       var(--neu-violet) !important;
+  --background-tinted-highlight:  var(--neu-violet) !important;
+  --background-tinted-press:      var(--neu-violet) !important;
+  --text-base:                    #fff !important;
+  --text-subdued:                 #fff !important;
+  --text-bright-accent:           #fff !important;
+  --essential-base:               #fff !important;
+  --essential-subdued:            #fff !important;
+  --essential-bright-accent:      #fff !important;
+  --decorative-subdued:           #7444e0 !important;
+}
+.encore-dark-theme .encore-bright-accent-set > * { --parents-essential-base: #fff !important; }
+
+/* ---------- 3. Type -------------------------------------------------------- */
+body {
+  --encore-body-font-stack:     var(--neu-font) !important;
+  --encore-title-font-stack:    var(--neu-font) !important;
+  --encore-variable-font-stack: var(--neu-font) !important;
+  font-family: var(--neu-font);
+  background: var(--neu-bg) !important;
+  -webkit-font-smoothing: antialiased;
+}
+.main-entityHeader-title h1,
+.main-entityHeader-title span {
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+}
+/* small meta → muted uppercase with tracking */
+.main-entityHeader-pretitle,
+.main-trackList-trackListHeaderRow,
+.main-yourLibraryX-rootListHeader {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--neu-text-muted) !important;
+}
+.main-trackList-trackListHeaderRow [role="columnheader"],
+.main-trackList-trackListHeaderRow [role="columnheader"] * {
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em;
+  font-size: 11px !important;
+  font-weight: 600;
+}
+::selection { background: rgba(139, 82, 255, 0.45); color: #fff; }
+
+/* ---------- 4. Layout: floating raised panels ------------------------------ */
+.Root__top-container {
+  --panel-gap: 14px !important;
+  background: var(--neu-bg) !important;
+  padding: var(--panel-gap) !important;
+  padding-top: var(--panel-gap) !important;
+}
+.Root__nav-bar,
+.Root__main-view,
+.Root__right-sidebar-peek,
+.Root__right-sidebar > aside,
+.Root__right-sidebar > div > aside {
+  background: linear-gradient(180deg, var(--neu-surface-top), var(--neu-surface-btm)) !important;
+  border-radius: var(--neu-r-panel) !important;
+  box-shadow: var(--neu-raised) !important;
+}
+/* Library panel inner layers are painted separately — make them see-through */
+/* Spotify pulls the right panel into the window edge; keep it floating */
+.Root__right-sidebar-peek { margin-inline-end: 0 !important; overflow: hidden; }
+.Root__right-sidebar-fauxMainViewEnd > div { background: transparent !important; }
+.Root__nav-bar > *,
+.main-yourLibraryX-library,
+.main-yourLibraryX-libraryContainer,
+.main-yourLibraryX-header {
+  background: transparent !important;
+}
+.Root__nav-bar nav, .Root__nav-bar aside { border-radius: var(--neu-r-panel); }
+
+/* Kill album-colour washes: everything stays one charcoal material */
+.main-topBar-background,
+.main-entityHeader-backgroundColor,
+.main-entityHeader-overlay,
+.main-actionBarBackground-background,
+.main-home-content > div[style*="background"] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+.main-topBar-background { background: var(--neu-surface-top) !important; }
+/* Home/Search page header wash (an empty div painted with the cover colour) */
+.main-view-container__scroll-node-child > main > div > div:empty[style*="background-color"] {
+  display: none !important;
+}
+.main-trackList-trackListHeaderStuck { background: var(--neu-surface-top) !important; }
+
+/* Resize handles: a faint engraved groove instead of a line */
+.LayoutResizer__resize-bar { opacity: 0.35; }
+
+/* ---------- 5. Top bar: nav buttons and search ---------------------------- */
+.main-globalNav-historyButtons button,
+.main-globalNav-navLink,
+.main-topBar-button {
+  background: linear-gradient(180deg, var(--neu-surface-top), var(--neu-surface-btm)) !important;
+  box-shadow: var(--neu-raised-sm) !important;
+  color: var(--neu-text) !important;
+  border: 0 !important;
+  transition: box-shadow .15s ease, transform .15s ease;
+}
+.main-globalNav-historyButtons button:hover,
+.main-globalNav-navLink:hover { transform: translateY(-1px); }
+.main-globalNav-historyButtons button:active,
+.main-globalNav-navLink:active { box-shadow: var(--neu-pressed) !important; transform: none; }
+.main-globalNav-historyButtons button:disabled { box-shadow: var(--neu-inset) !important; opacity: .55; }
+/* Active Home = pressed in, with a lit icon */
+.main-globalNav-navLinkActive {
+  box-shadow: var(--neu-pressed) !important;
+  background: linear-gradient(180deg, var(--neu-well), var(--neu-bg)) !important;
+}
+.main-globalNav-navLinkActive svg {
+  fill: var(--neu-accent-text) !important;
+  filter: drop-shadow(0 0 6px rgba(139, 82, 255, .6));
+}
+
+/* Search: a raised pill that grows a violet ring on focus */
+.main-globalNav-searchContainer form > div,
+.main-globalNav-searchInputContainer,
+.main-topBar-searchBar input,
+[class*="search-field"]:not([class*="search-field__"]) {
+  border-radius: var(--neu-r-pill) !important;
+}
+.main-globalNav-searchInputContainer input,
+.main-globalNav-searchContainer input[role="combobox"],
+.main-topBar-searchBar input {
+  background: linear-gradient(180deg, var(--neu-surface-top), var(--neu-surface-btm)) !important;
+  box-shadow: var(--neu-raised-sm) !important;
+  border: 0 !important;
+  border-radius: var(--neu-r-pill) !important;
+  color: var(--neu-text) !important;
+  font-family: var(--neu-font) !important;
+  font-weight: 500;
+}
+.main-globalNav-searchInputContainer input:focus,
+.main-globalNav-searchContainer input[role="combobox"]:focus,
+.main-topBar-searchBar input:focus {
+  box-shadow: var(--neu-raised-sm), 0 0 0 2px rgba(139, 82, 255, .45) !important;
+  outline: none !important;
+}
+
+/* ---------- 6. Buttons ----------------------------------------------------- */
+/* Primary (Spotify's green play buttons) → gradient disc with a glow.
+   This is the one place the gradient shows up as a big fill. */
+[class*="button-primary__inner"],
+[data-encore-id="buttonPrimary"] > span,
+.main-playButton-PlayButton > button > span {
+  background: var(--neu-grad-diag) !important;
+  color: #fff !important;
+  box-shadow: var(--neu-glow), inset 0 1px 0 rgba(255, 255, 255, .25) !important;
+}
+[class*="button-primary__inner"] svg,
+[data-encore-id="buttonPrimary"] svg { fill: #fff !important; }
+[data-encore-id="buttonPrimary"]:hover > span,
+[data-encore-id="buttonPrimary"]:hover [class*="button-primary__inner"] { filter: brightness(1.08); }
+[data-encore-id="buttonPrimary"]:active > span,
+[data-encore-id="buttonPrimary"]:active [class*="button-primary__inner"] {
+  box-shadow: inset 0 4px 10px rgba(40, 20, 120, .5) !important;
+}
+
+/* Secondary/bordered buttons → raised charcoal, no outline */
+[data-encore-id="buttonSecondary"],
+[class*="button--secondary"] {
+  background: linear-gradient(180deg, var(--neu-surface-top), var(--neu-surface-btm)) !important;
+  border: 0 !important;
+  box-shadow: var(--neu-raised-sm) !important;
+  color: var(--neu-text) !important;
+}
+[data-encore-id="buttonSecondary"]:active,
+[class*="button--secondary"]:active { box-shadow: var(--neu-pressed) !important; }
+
+*:focus-visible { outline-color: var(--neu-violet) !important; }
+
+/* ---------- 7. Chips (Home / Library filters) ------------------------------ */
+/* The button is only a hit area; its inner span is the visible pill. */
+[data-encore-id="chip"] {
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+[data-encore-id="chip"] > [class*="chip__inner"] {
+  background: linear-gradient(180deg, var(--neu-surface-top), var(--neu-surface-btm)) !important;
+  box-shadow: var(--neu-raised-sm) !important;
+  border: 0 !important;
+  border-radius: var(--neu-r-pill) !important;
+  color: var(--neu-text) !important;
+  font-weight: 500;
+}
+[data-encore-id="chip"]:hover > [class*="chip__inner"]:not([class*="--selected"]) {
+  color: #fff !important;
+  filter: brightness(1.12);
+}
+[data-encore-id="chip"]:active > [class*="chip__inner"] { box-shadow: var(--neu-pressed) !important; }
+[data-encore-id="chip"] > [class*="chip__inner--selected"] {
+  background: var(--neu-grad-diag) !important;
+  box-shadow: var(--neu-glow-sm), inset 0 1px 0 rgba(255, 255, 255, .25) !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+
+/* ---------- 8. Cards & Home shortcuts ------------------------------------- */
+.main-card-card,
+.main-card-cardContainer,
+[data-encore-id="card"] {
+  background: linear-gradient(180deg, var(--neu-surface-top), var(--neu-surface-btm)) !important;
+  border-radius: var(--neu-r-card) !important;
+  box-shadow: var(--neu-raised-xs) !important;
+  margin: 6px 6px 12px;   /* room for the shadow inside clipped carousel slots */
+  transition: transform .2s ease, box-shadow .2s ease !important;
+}
+.main-card-card:hover,
+.main-card-cardContainer:hover,
+[data-encore-id="card"]:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--neu-raised-sm) !important;
+}
+.main-card-card:active,
+.main-card-cardContainer:active,
+[data-encore-id="card"]:active { box-shadow: var(--neu-pressed) !important; transform: none; }
+.main-card-imageContainer,
+.main-card-imageContainer img,
+.main-card-imageContainer > div { border-radius: 14px !important; }
+/* Grids need extra room so card shadows don't touch */
+.main-gridContainer-gridContainer { row-gap: 22px !important; column-gap: 22px !important; }
+
+/* "Recents" shortcut tiles at the top of Home */
+.view-homeShortcutsGrid-grid { gap: 14px !important; }
+.view-homeShortcutsGrid-shortcut {
+  background: linear-gradient(180deg, var(--neu-surface-top), var(--neu-surface-btm)) !important;
+  border-radius: var(--neu-r-btn) !important;
+  box-shadow: var(--neu-raised-sm) !important;
+  overflow: hidden;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.view-homeShortcutsGrid-shortcut:hover { transform: translateY(-2px); box-shadow: var(--neu-raised) !important; }
+.view-homeShortcutsGrid-shortcut:active { transform: none; box-shadow: var(--neu-pressed) !important; }
+.view-homeShortcutsGrid-shortcut [data-testid="shortcut-background"],
+.view-homeShortcutsGrid-shortcutLink { background: transparent !important; }
+
+/* ---------- 9. Track lists ------------------------------------------------- */
+.main-trackList-trackListRow {
+  border-radius: var(--neu-r-row) !important;
+  transition: background .15s ease, box-shadow .15s ease;
+}
+.main-trackList-trackListRow:hover,
+.main-trackList-trackListRow:focus-within {
+  background: linear-gradient(180deg, var(--neu-surface-top), var(--neu-surface-btm)) !important;
+  box-shadow: var(--neu-raised-sm) !important;
+}
+.main-trackList-trackListRow[aria-selected="true"],
+.main-trackList-selected {
+  background: linear-gradient(180deg, var(--neu-well), var(--neu-bg)) !important;
+  box-shadow: var(--neu-pressed) !important;
+}
+/* Now-playing row: gradient title, the "active" signal */
+.main-trackList-active .main-trackList-rowTitle,
+.main-trackList-active [data-encore-id="type"][class*="rowTitle"] {
+  background: var(--neu-grad-h);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  font-weight: 600;
+}
+.main-trackList-active .main-trackList-rowImage { box-shadow: var(--neu-glow-sm); }
+.main-trackList-rowImage,
+.main-trackList-rowImageFallback { border-radius: 8px !important; }
+
+/* ---------- 10. Library (left panel) --------------------------------------- */
+.main-yourLibraryX-listItem > div {
+  border-radius: var(--neu-r-row) !important;
+}
+.main-yourLibraryX-listItem > div:hover {
+  background: linear-gradient(180deg, var(--neu-surface-top), var(--neu-surface-btm)) !important;
+  box-shadow: var(--neu-raised-sm);
+}
+.main-yourLibraryX-listItem[aria-selected="true"] > div,
+.main-yourLibraryX-listItem [aria-selected="true"] {
+  background: linear-gradient(180deg, var(--neu-well), var(--neu-bg)) !important;
+  box-shadow: var(--neu-pressed) !important;
+}
+.main-yourLibraryX-listItem img,
+.main-yourLibraryX-listItem [class*="imageContainer"] { border-radius: 10px !important; }
+
+/* ---------- 11. Now-playing bar -------------------------------------------- */
+.Root__now-playing-bar { background: var(--neu-bg) !important; }
+.main-nowPlayingBar-nowPlayingBar {
+  background: linear-gradient(180deg, var(--neu-surface-top), var(--neu-surface-btm)) !important;
+  border-radius: var(--neu-r-panel) !important;
+  box-shadow: var(--neu-raised) !important;
+  padding: 0 18px !important;
+}
+.main-nowPlayingWidget-coverArt img,
+.main-nowPlayingWidget-coverArt [class*="cover-art"] {
+  border-radius: 12px !important;
+  box-shadow: var(--neu-raised-sm);
+}
+
+/* Play / pause: raised gradient disc with glow */
+[data-testid="control-button-playpause"] {
+  background: var(--neu-grad-diag) !important;
+  color: #fff !important;
+  box-shadow: var(--neu-glow), inset 0 1px 0 rgba(255, 255, 255, .25) !important;
+  transition: transform .15s ease, box-shadow .15s ease !important;
+}
+[data-testid="control-button-playpause"] svg { fill: #fff !important; }
+[data-testid="control-button-playpause"]:hover { transform: scale(1.06); }
+[data-testid="control-button-playpause"]:active {
+  transform: none;
+  box-shadow: inset 0 4px 10px rgba(40, 20, 120, .5) !important;
+}
+
+/* Secondary transport + extra controls: engraved grey, lit violet when on */
+.player-controls__buttons button:not([data-testid="control-button-playpause"]),
+.main-nowPlayingBar-extraControls button {
+  color: var(--neu-text-muted) !important;
+}
+.player-controls__buttons button:not([data-testid="control-button-playpause"]):hover,
+.main-nowPlayingBar-extraControls button:hover { color: var(--neu-text) !important; }
+.player-controls__buttons button[aria-checked="true"],
+.main-nowPlayingBar-extraControls button[data-active="true"],
+.main-nowPlayingBar-extraControls button[aria-pressed="true"] {
+  color: var(--neu-accent-text) !important;
+}
+.player-controls__buttons button[aria-checked="true"] svg,
+.main-nowPlayingBar-extraControls button[data-active="true"] svg,
+.main-nowPlayingBar-extraControls button[aria-pressed="true"] svg {
+  filter: drop-shadow(0 0 5px rgba(139, 82, 255, .7));
+}
+
+/* ---------- 12. Progress & volume sliders ---------------------------------- */
+/* Track: inset pill. Fill: gradient with glow. Knob: raised silver bead. */
+.x-progressBar-progressBarBg {
+  background: linear-gradient(180deg, var(--neu-well), var(--neu-bg)) !important;
+  box-shadow: inset 1px 2px 4px rgba(0, 0, 0, .6), inset -1px -1px 2px var(--neu-hilite) !important;
+  border-radius: var(--neu-r-pill) !important;
+  height: 6px !important;
+}
+.x-progressBar-progressBarBg > div { border-radius: var(--neu-r-pill) !important; }
+.x-progressBar-fillColor,
+.x-progressBar-progressFillColor {
+  background: var(--neu-grad-h) !important;
+  box-shadow: var(--neu-glow-sm);
+  border-radius: var(--neu-r-pill) !important;
+}
+.progress-bar__slider {
+  background: radial-gradient(circle at 40% 30%, #f1f1f3, #b9bbc0 70%, #9a9ca2) !important;
+  box-shadow: 0 0 0 2px #d9dadd inset, 0 3px 8px rgba(0, 0, 0, .6) !important;
+  width: 14px !important;
+  height: 14px !important;
+}
+.playback-bar__progress-time-elapsed,
+.main-playbackBarRemainingTime-container,
+[data-testid="playback-position"],
+[data-testid="playback-duration"] {
+  color: var(--neu-text-muted) !important;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+/* ---------- 13. Menus, popovers, tooltips, dialogs ------------------------ */
+.main-contextMenu-menu,
+[data-encore-id="menu"],
+[data-encore-id="popover"],
+[class*="-popover "]:not([class*="popover-trigger"]),
+[class*="-dialog "] ,
+.GenericModal > div {
+  background: linear-gradient(180deg, var(--neu-surface-top), var(--neu-surface-btm)) !important;
+  border: 0 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 22px 40px -8px rgba(0, 0, 0, .7), 0 6px 12px rgba(0, 0, 0, .4),
+              inset 0 1px 0 var(--neu-hilite-edge) !important;
+}
+.main-contextMenu-menuItemButton {
+  border-radius: 10px !important;
+}
+.main-contextMenu-menuItemButton:hover,
+.main-contextMenu-menuItemButton:focus {
+  background: linear-gradient(180deg, var(--neu-well), var(--neu-bg)) !important;
+  box-shadow: var(--neu-pressed);
+}
+[data-encore-id="menuSection"] + [data-encore-id="menuSection"],
+.main-contextMenu-dividerAfter::after,
+.main-contextMenu-dividerBefore::before {
+  border-color: rgba(255, 255, 255, .08) !important;
+}
+[class*="-tooltip"]:not([class*="tooltip-trigger"]) {
+  background: var(--spice-highlight-elevated) !important;
+  color: var(--neu-text) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--neu-raised-sm) !important;
+}
+
+/* ---------- 14. Right panel (Now Playing view) ----------------------------- */
+.main-nowPlayingView-container,
+.main-nowPlayingView-mainContainer { background: transparent !important; }
+.main-nowPlayingView-container img { border-radius: 18px !important; }
+
+/* ---------- 15. Scrollbars ------------------------------------------------- */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--neu-surface-top);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  border-radius: var(--neu-r-pill);
+  box-shadow: inset 0 1px 0 var(--neu-hilite-edge);
+}
+::-webkit-scrollbar-thumb:hover { background-color: var(--spice-highlight-elevated); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
