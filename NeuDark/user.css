@@ -275,9 +275,14 @@ body {
   box-shadow: none !important;
   border: 0 !important;
 }
+/* Chip rows scroll sideways (overflow-x: auto), which also clips vertically.
+   Give the row room below the chips so their shadows are not cut flat. */
+[class*="chip-group__component"]:not([class*="--empty"]) {
+  padding-block: 6px 14px !important;
+}
 [data-encore-id="chip"] > [class*="chip__inner"] {
   background: linear-gradient(180deg, var(--neu-surface-top), var(--neu-surface-btm)) !important;
-  box-shadow: var(--neu-raised-sm) !important;
+  box-shadow: var(--neu-raised-xs) !important;
   border: 0 !important;
   border-radius: var(--neu-r-pill) !important;
   color: var(--neu-text) !important;
